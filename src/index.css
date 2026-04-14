@@ -1,10 +1,209 @@
-body {
-  display: block;
-	width: 100%;
-	height: 100%;
-	position: absolute;
-  margin: 0;
-  padding: 0;
-  font-family: sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   Design Tokens
+───────────────────────────────────────────── */
+:root {
+  --bg-base: #080810;
+  --bg-surface: #0f0f1a;
+  --bg-elevated: #15151f;
+  --bg-border: #1e1e2e;
+  --violet: #6c63ff;
+  --violet-light: #8b84ff;
+  --cyan: #00d9c0;
+  --cyan-light: #33e6d0;
+  --text-primary: #f0f0fa;
+  --text-secondary: #c0c0d8;
+  --text-muted: #8888aa;
 }
 
+/* ─────────────────────────────────────────────
+   Base Reset & Body
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─────────────────────────────────────────────
+   Noise Grain Overlay
+───────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain 8s steps(10) infinite;
+}
+
+/* ─────────────────────────────────────────────
+   Custom Scrollbar
+───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--violet);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet-light);
+}
+
+/* ─────────────────────────────────────────────
+   Text Selection
+───────────────────────────────────────────── */
+::selection {
+  background: rgba(108, 99, 255, 0.35);
+  color: #f0f0fa;
+}
+
+/* ─────────────────────────────────────────────
+   Typography Helpers
+───────────────────────────────────────────── */
+.font-heading { font-family: 'Syne', sans-serif; }
+.font-body { font-family: 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ─────────────────────────────────────────────
+   Gradient Text
+───────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #6c63ff 0%, #00d9c0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-violet {
+  background: linear-gradient(135deg, #8b84ff 0%, #6c63ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────
+   Glass Card
+───────────────────────────────────────────── */
+.glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-card-violet {
+  background: linear-gradient(135deg, rgba(108,99,255,0.08) 0%, rgba(0,217,192,0.04) 100%);
+  border: 1px solid rgba(108,99,255,0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─────────────────────────────────────────────
+   Shimmer Effect (for skill tags etc)
+───────────────────────────────────────────── */
+.shimmer-bg {
+  background: linear-gradient(90deg, transparent, rgba(108,99,255,0.12), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+/* ─────────────────────────────────────────────
+   Cursor Override (no default cursor)
+───────────────────────────────────────────── */
+a, button, [role="button"] {
+  cursor: none;
+}
+
+/* ─────────────────────────────────────────────
+   Animated Border Glow
+───────────────────────────────────────────── */
+.border-glow-violet {
+  box-shadow: 0 0 0 1px rgba(108,99,255,0.3), 0 0 20px rgba(108,99,255,0.15);
+}
+
+.border-glow-cyan {
+  box-shadow: 0 0 0 1px rgba(0,217,192,0.3), 0 0 20px rgba(0,217,192,0.15);
+}
+
+/* ─────────────────────────────────────────────
+   Section Base
+───────────────────────────────────────────── */
+.section-padding {
+  padding: 8rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 10rem 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-padding {
+    padding: 10rem 8rem;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   SVG Timeline Line
+───────────────────────────────────────────── */
+.timeline-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 2s ease-out;
+}
+.timeline-line.drawn {
+  stroke-dashoffset: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Horizontal Scroll Container
+───────────────────────────────────────────── */
+.horizontal-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.horizontal-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─────────────────────────────────────────────
+   Reduced Motion
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
